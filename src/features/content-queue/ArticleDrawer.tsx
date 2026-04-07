@@ -186,7 +186,7 @@ export function ArticleDrawer({
             {/* Metadata */}
             <section className="rounded-xl border border-slate-200 p-3">
               <div className="text-sm font-semibold text-slate-900">Metadata</div>
-              <dl className="mt-2 grid grid-cols-2 gap-3 text-sm">
+              <dl className="mt-2 grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
                 <div>
                   <dt className="text-xs text-slate-500">Author</dt>
                   <dd className="mt-0.5 text-slate-800">{article?.author ?? "—"}</dd>
@@ -221,7 +221,7 @@ export function ArticleDrawer({
                 Updates are mocked with MSW and applied optimistically.
               </p>
 
-              <div className="mt-3 grid grid-cols-3 gap-2">
+              <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
                 <button
                   disabled={!canAct || !article}
                   className="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 disabled:opacity-50"
