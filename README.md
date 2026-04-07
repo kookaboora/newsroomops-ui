@@ -40,6 +40,15 @@ The focus is entirely on frontend behavior, UX, and state management patterns co
 
 This repository includes a `vercel.json` configuration for Vite and SPA rewrites so it can be deployed directly on Vercel.
 
+
+### Vercel + MSW behavior
+
+The app is mock-first and depends on Mock Service Worker (MSW) for all `/api/*` calls.
+MSW is enabled by default in all environments (including Vercel) so deployed previews work without a backend API.
+
+Set `VITE_ENABLE_MSW=false` only if you want to disable mocks and connect to a real API.
+
+
 ---
 
 ## Screenshots
