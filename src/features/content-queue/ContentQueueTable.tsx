@@ -203,7 +203,7 @@ export function ContentQueueTable() {
     <>
       {/* Toolbar */}
       <div className="mb-3 grid gap-2 lg:grid-cols-12">
-        <div className="lg:col-span-5 flex gap-2">
+        <div className="flex flex-col gap-2 sm:flex-row lg:col-span-5">
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
@@ -211,7 +211,7 @@ export function ContentQueueTable() {
             className="w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm"
           />
           <button
-            className="rounded-md border px-3 py-2 text-sm"
+            className="rounded-md border px-3 py-2 text-sm sm:w-auto"
             onClick={() => {
               setPage(1);
               setQuery(q.trim());
@@ -220,7 +220,7 @@ export function ContentQueueTable() {
             Search
           </button>
           <button
-            className="rounded-md border px-3 py-2 text-sm"
+            className="rounded-md border px-3 py-2 text-sm sm:w-auto"
             onClick={resetAll}
           >
             Reset
@@ -249,7 +249,7 @@ export function ContentQueueTable() {
           </select>
         </div>
 
-        <div className="lg:col-span-2 flex gap-2">
+        <div className="flex gap-2 lg:col-span-2">
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value as any)}
@@ -282,7 +282,30 @@ export function ContentQueueTable() {
         </div>
       ) : (
         <>
-          <div className="overflow-x-auto rounded-lg border">
+          <div className="space-y-2 md:hidden">
+            {(data?.items ?? []).map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setSelected(item)}
+                className="w-full rounded-lg border border-slate-200 bg-white p-3 text-left shadow-sm"
+              >
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <StatusBadge value={item.status} />
+                  <PriorityPill value={item.priority} />
+                </div>
+                <div className="text-sm font-medium text-slate-900 line-clamp-2">{item.headline}</div>
+                <div className="mt-2 grid grid-cols-2 gap-2 text-xs text-slate-600">
+                  <div>Category: {item.category}</div>
+                  <div>Region: {item.region}</div>
+                  <div>Updated: {formatDateTime(item.updatedAt)}</div>
+                  <div>Scheduled: {item.scheduledAt ? formatDateTime(item.scheduledAt) : "—"}</div>
+                </div>
+              </button>
+            ))}
+          </div>
+
+          <div className="hidden overflow-x-auto rounded-lg border md:block">
             <table className="min-w-full border-separate border-spacing-0">
               <thead className="bg-slate-50">
                 {table.getHeaderGroups().map((hg) => (
@@ -313,13 +336,13 @@ export function ContentQueueTable() {
             </table>
           </div>
 
-          <div className="mt-4 flex justify-between text-xs">
+          <div className="mt-4 flex flex-col gap-2 text-xs sm:flex-row sm:items-center sm:justify-between">
             <div>
               Page {page} of {totalPages} • {total} items
             </div>
             <div className="flex gap-2">
-              <button disabled={page === 1} onClick={() => setPage((p) => p - 1)}>Prev</button>
-              <button disabled={page === totalPages} onClick={() => setPage((p) => p + 1)}>Next</button>
+              <button className="rounded border px-2 py-1 disabled:opacity-50" disabled={page === 1} onClick={() => setPage((p) => p - 1)}>Prev</button>
+              <button className="rounded border px-2 py-1 disabled:opacity-50" disabled={page === totalPages} onClick={() => setPage((p) => p + 1)}>Next</button>
             </div>
           </div>
         </>
