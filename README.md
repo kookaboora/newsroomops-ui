@@ -35,6 +35,20 @@ The focus is entirely on frontend behavior, UX, and state management patterns co
 
 ---
 
+
+## Deploying on Vercel
+
+1. Push this repository to GitHub/GitLab/Bitbucket.
+2. In Vercel, create a new project and import the repo.
+3. Vercel will automatically use `vercel.json` with:
+   - Build command: `npm run build`
+   - Output directory: `dist`
+4. Deploy.
+
+The `rewrites` rule routes all paths to `index.html`, which is required for SPA-style client-side navigation.
+
+---
+
 ## Screenshots
 
 _(Add screenshots here after deployment)_
