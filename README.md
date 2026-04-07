@@ -35,6 +35,13 @@ The focus is entirely on frontend behavior, UX, and state management patterns co
 
 ---
 
+
+## Deploying on Vercel
+
+This repository includes a `vercel.json` configuration for Vite and SPA rewrites so it can be deployed directly on Vercel.
+
+---
+
 ## Screenshots
 
 _(Add screenshots here after deployment)_
